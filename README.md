@@ -20,7 +20,8 @@ Students couldn't tell where their saved resumes and past interviews live. The c
 | Line breaks | Single words left alone on the last line | No word left on its own line | Cleaner, easier to read |
 | Colour | Two card colours | One light green for both cards, from our existing palette | Stays within the design system |
 | Click area | Small arrow icon only | The whole card is clickable, with a visible button as the cue | A bigger target is easier to hit, especially on phones |
-| Button size | Small arrow | At least 48px tall | Meets touch-target guidance for mobile |
+| Sizing | Large title, cards sized like a hero | Page title 24px, card titles 18px, body 14px; card padding 20px (16px on phone); 16px gaps; all spacing on an 8px grid | Sized to each element's role so the page reads as one tidy block and fits above the fold on a laptop |
+| Button size | Small arrow | 40px on desktop, 44px on phone | Large enough to tap on a phone without making desktop cards heavy |
 
 ## What we deliberately didn't do
 

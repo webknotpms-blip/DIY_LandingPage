@@ -38,26 +38,26 @@ main{flex:1;min-width:0}
 .avatar{width:40px;height:40px;border-radius:99px;background:#F08A3C}
 
 /* Page content */
-.page{max-width:1200px;margin:0 auto;padding:32px 48px 48px;display:flex;flex-direction:column;gap:24px}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 32px;background:#F6F6F2;border-radius:16px}
+.page{max-width:1200px;margin:0 auto;padding:32px 48px 48px;display:flex;flex-direction:column;gap:16px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;background:#F6F6F2;border-radius:12px}
 .hero-text{display:flex;flex-direction:column;gap:8px;max-width:520px}
-.hero h1{margin:0;font-size:28px;font-weight:600;line-height:1.25}
-.hero p{margin:0;font-size:15px;line-height:1.6;color:#3a3a37}
-.hero svg{width:320px;height:180px;flex-shrink:0}
+.hero h1{margin:0;font-size:24px;font-weight:600;line-height:1.33}
+.hero p{margin:0;font-size:14px;line-height:1.43;color:#3a3a37}
+.hero svg{width:240px;height:135px;flex-shrink:0}
 .diy-pencil{animation:diyWrite 1.6s ease-in-out infinite alternate}
 @keyframes diyWrite{from{transform:translate(-8px,3px)}to{transform:translate(0,0)}}
 @media (prefers-reduced-motion: reduce){.diy-pencil{animation:none}}
 
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.card{text-decoration:none;color:#1d1d1b;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:24px;background:#F3F8EE;border:1px solid #E3F1D8;border-radius:16px;transition:box-shadow .15s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{text-decoration:none;color:#1d1d1b;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:20px;background:#F3F8EE;border:1px solid #E3F1D8;border-radius:12px;transition:box-shadow .15s}
 .card:hover{box-shadow:0 6px 18px rgba(0,0,0,0.08)}
 .card:focus-visible{outline:3px solid #2F6B12;outline-offset:3px}
-.card-text{display:flex;flex-direction:column;gap:6px}
-.card h2{margin:0;font-size:21px;font-weight:600;line-height:1.3}
-.card-text span{font-size:14px;line-height:1.6;color:#3a3a37}
+.card-text{display:flex;flex-direction:column;gap:8px;max-width:60ch}
+.card h2{margin:0;font-size:18px;font-weight:600;line-height:1.33}
+.card-text span{font-size:14px;line-height:1.43;color:#3a3a37}
 
-.btn{align-self:flex-start;margin-top:auto;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:500;transition:color .15s,border-color .15s,background .15s}
-.icon{display:none;align-self:flex-end;margin-top:auto;width:48px;height:48px;border-radius:99px;align-items:center;justify-content:center;background:#fff;color:#1d1d1b;border:1px solid #d6d6cf;transition:color .15s,border-color .15s,background .15s}
+.btn{align-self:flex-start;margin-top:auto;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;transition:color .15s,border-color .15s,background .15s}
+.icon{display:none;align-self:flex-end;margin-top:auto;width:40px;height:40px;border-radius:99px;align-items:center;justify-content:center;background:#fff;color:#1d1d1b;border:1px solid #d6d6cf;transition:color .15s,border-color .15s,background .15s}
 [data-btn="secondary"] .btn{background:#fff;color:#1d1d1b;border:1px solid #d6d6cf}
 [data-btn="secondary"] .card:hover .btn,[data-btn="secondary"] .card:focus-visible .btn{color:#2F6B12;border-color:#2F6B12}
 [data-btn="secondary"] .card:active .btn{background:#2F6B12;color:#fff;border-color:#2F6B12}
@@ -71,12 +71,14 @@ main{flex:1;min-width:0}
   .side{display:none}
   .top{padding:16px 16px 0}
   .page{padding:16px 16px 32px;gap:16px}
-  .hero{flex-direction:column;align-items:stretch;gap:12px;padding:20px}
-  .hero h1{font-size:24px}
-  .hero svg{width:100%;height:150px}
+  .hero{flex-direction:column;align-items:stretch;gap:12px;padding:16px}
+  .hero h1{font-size:22px}
+  .hero svg{width:100%;height:120px}
   .grid{grid-template-columns:1fr;gap:16px}
-  .card h2{font-size:19px}
-  .btn{align-self:stretch}
+  .card{padding:16px}
+  .card h2{font-size:16px}
+  .btn{align-self:stretch;min-height:44px}
+  .icon{width:44px;height:44px}
 }
 </style>
 </head>
