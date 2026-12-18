@@ -58,7 +58,6 @@ main{flex:1;min-width:0}
 
 .btn{align-self:flex-start;margin-top:auto;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:500;transition:color .15s,border-color .15s,background .15s}
 .icon{display:none;align-self:flex-end;margin-top:auto;width:48px;height:48px;border-radius:99px;align-items:center;justify-content:center;background:#fff;color:#1d1d1b;border:1px solid #d6d6cf;transition:color .15s,border-color .15s,background .15s}
-[data-btn="primary"] .btn{background:#2F6B12;color:#fff;border:1px solid #2F6B12}
 [data-btn="secondary"] .btn{background:#fff;color:#1d1d1b;border:1px solid #d6d6cf}
 [data-btn="secondary"] .card:hover .btn,[data-btn="secondary"] .card:focus-visible .btn{color:#2F6B12;border-color:#2F6B12}
 [data-btn="secondary"] .card:active .btn{background:#2F6B12;color:#fff;border-color:#2F6B12}
@@ -81,12 +80,11 @@ main{flex:1;min-width:0}
 }
 </style>
 </head>
-<body data-btn="primary">
+<body data-btn="secondary">
 
 <div class="proto-bar" role="group" aria-label="Prototype button style">
 <strong>Prototype · button style:</strong>
-<button type="button" data-set="primary" aria-pressed="true">Primary</button>
-<button type="button" data-set="secondary" aria-pressed="false">Secondary</button>
+<button type="button" data-set="secondary" aria-pressed="true">Secondary</button>
 <button type="button" data-set="icon" aria-pressed="false">Icon only</button>
 </div>
 
