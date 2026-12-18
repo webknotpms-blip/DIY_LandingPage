@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do it yourself · GLR prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#1d1d1b;background:#ffffff}
+h1,h2,h3{text-wrap:balance}
+p,li,span{text-wrap:pretty}
+
+/* Prototype switcher (not part of the design) */
+.proto-bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#1d1d1b;color:#ffffff;font-size:13px}
+.proto-bar strong{font-weight:500;margin-right:6px}
+.proto-bar button{font:inherit;font-size:13px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #5c5c58;background:transparent;color:#ffffff;cursor:pointer}
+.proto-bar button[aria-pressed="true"]{background:#ffffff;color:#1d1d1b;border-color:#ffffff}
+
+/* App shell */
+.app{display:flex;min-height:calc(100vh - 56px)}
+.side{width:104px;flex-shrink:0;border-right:1px solid #e4e4df;display:flex;flex-direction:column;align-items:center;padding:14px 0 16px;gap:12px}
+.side a{width:52px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#3a3a37}
+.side a:hover{background:#f1f1ed}
+.side a[aria-current="page"]{width:96px;background:#EEF5E6;color:#1d1d1b}
+.side svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.logo{width:34px;height:34px;border-radius:99px;border:4px solid #7CB342;margin-bottom:6px}
+.spacer{flex:1}
+.help{width:30px;height:30px;border-radius:99px;background:#2F6B12;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+.logout{width:72px;height:30px;border-radius:6px;background:#4CAF50;display:flex;align-items:center;justify-content:center}
+main{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 32px 0 56px}
+.crumb{font-size:13px;color:#3a3a37}
+.top-right{display:flex;gap:12px;align-items:center}
+.bell{position:relative;width:40px;height:40px;border-radius:99px;border:1px solid #e4e4df;display:flex;align-items:center;justify-content:center}
+.badge{position:absolute;top:-6px;right:-8px;background:#E53935;color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:99px}
+.avatar{width:40px;height:40px;border-radius:99px;background:#F08A3C}
+
+/* Page content */
+.page{max-width:1200px;margin:0 auto;padding:32px 48px 48px;display:flex;flex-direction:column;gap:24px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 32px;background:#F6F6F2;border-radius:16px}
+.hero-text{display:flex;flex-direction:column;gap:8px;max-width:520px}
+.hero h1{margin:0;font-size:28px;font-weight:600;line-height:1.25}
+.hero p{margin:0;font-size:15px;line-height:1.6;color:#3a3a37}
+.hero svg{width:320px;height:180px;flex-shrink:0}
+.diy-pencil{animation:diyWrite 1.6s ease-in-out infinite alternate}
+@keyframes diyWrite{from{transform:translate(-8px,3px)}to{transform:translate(0,0)}}
+@media (prefers-reduced-motion: reduce){.diy-pencil{animation:none}}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{text-decoration:none;color:#1d1d1b;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:24px;background:#F3F8EE;border:1px solid #E3F1D8;border-radius:16px;transition:box-shadow .15s}
+.card:hover{box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.card:focus-visible{outline:3px solid #2F6B12;outline-offset:3px}
+.card-text{display:flex;flex-direction:column;gap:6px}
+.card h2{margin:0;font-size:21px;font-weight:600;line-height:1.3}
+.card-text span{font-size:14px;line-height:1.6;color:#3a3a37}
+
+.btn{align-self:flex-start;margin-top:auto;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:500;transition:color .15s,border-color .15s,background .15s}
+.icon{display:none;align-self:flex-end;margin-top:auto;width:48px;height:48px;border-radius:99px;align-items:center;justify-content:center;background:#fff;color:#1d1d1b;border:1px solid #d6d6cf;transition:color .15s,border-color .15s,background .15s}
+[data-btn="primary"] .btn{background:#2F6B12;color:#fff;border:1px solid #2F6B12}
+[data-btn="secondary"] .btn{background:#fff;color:#1d1d1b;border:1px solid #d6d6cf}
+[data-btn="secondary"] .card:hover .btn,[data-btn="secondary"] .card:focus-visible .btn{color:#2F6B12;border-color:#2F6B12}
+[data-btn="secondary"] .card:active .btn{background:#2F6B12;color:#fff;border-color:#2F6B12}
+[data-btn="icon"] .btn{display:none}
+[data-btn="icon"] .icon{display:inline-flex}
+[data-btn="icon"] .card:hover .icon,[data-btn="icon"] .card:focus-visible .icon{color:#2F6B12;border-color:#2F6B12}
+[data-btn="icon"] .card:active .icon{background:#2F6B12;color:#fff;border-color:#2F6B12}
+
+/* Phone and small tablet */
+@media (max-width: 760px){
+  .side{display:none}
+  .top{padding:16px 16px 0}
+  .page{padding:16px 16px 32px;gap:16px}
+  .hero{flex-direction:column;align-items:stretch;gap:12px;padding:20px}
+  .hero h1{font-size:24px}
+  .hero svg{width:100%;height:150px}
+  .grid{grid-template-columns:1fr;gap:16px}
+  .card h2{font-size:19px}
+  .btn{align-self:stretch}
+}
+</style>
+</head>
+<body data-btn="primary">
+
+<div class="proto-bar" role="group" aria-label="Prototype button style">
+<strong>Prototype · button style:</strong>
+<button type="button" data-set="primary" aria-pressed="true">Primary</button>
+<button type="button" data-set="secondary" aria-pressed="false">Secondary</button>
+<button type="button" data-set="icon" aria-pressed="false">Icon only</button>
+</div>
+
+<div class="app">
+<nav class="side" aria-label="Main">
+<div class="logo" aria-label="Logo"></div>
+<a href="#" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+<a href="#" aria-label="Learning"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></a>
+<a href="#" aria-label="Apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></a>
+<a href="#" aria-label="Do it yourself" aria-current="page"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="M12.5 8.5L4 17l3 3 8.5-8.5"/></svg></a>
+<a href="#" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></a>
+<a href="#" aria-label="Reports"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="14" height="15" rx="1.5"/><path d="M8 16v-3"/><path d="M12 16v-6"/><path d="M16 16v-4"/><path d="M19 2v5"/><path d="M16.5 4.5h5"/></svg></a>
+<a href="#" aria-label="Tests"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 11h6"/><path d="M9 15h6"/></svg></a>
+<a href="#" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
+<div class="spacer"></div>
+<div class="help" aria-label="Help">i</div>
+<div class="logout" aria-label="Log out"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#fff;stroke-width:2"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></svg></div>
+</nav>
+
+<main>
+<div class="top">
+<nav class="crumb" aria-label="Breadcrumb">Do it yourself</nav>
+<div class="top-right">
+<div class="bell" aria-label="Notifications, 33 unread"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="badge">33</span></div>
+<div class="avatar" aria-label="Your profile"></div>
+</div>
+</div>
+
+<div class="page">
+<div class="hero">
+<div class="hero-text">
+<h1>Do it yourself</h1>
+<p>Work on your resume and interview skills, your way.<br>Each step shows you what employers look for.</p>
+</div>
+<svg viewBox="0 0 320 180" role="img" aria-label="A resume being written next to interview chat bubbles">
+<circle cx="44" cy="58" r="20" fill="#E3F1D8"/>
+<path d="M35 58l6 6 12-12" fill="none" stroke="#2F6B12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="78" y="16" width="120" height="152" rx="10" fill="#fff" stroke="#d6d6cf" stroke-width="1.5"/>
+<rect x="94" y="34" width="62" height="8" rx="3" fill="#3a3a37"/>
+<rect x="94" y="48" width="44" height="5" rx="2" fill="#8a8a84"/>
+<rect x="94" y="66" width="88" height="5" rx="2" fill="#e4e4df"/>
+<rect x="94" y="77" width="80" height="5" rx="2" fill="#e4e4df"/>
+<rect x="94" y="96" width="40" height="6" rx="2" fill="#2F6B12"/>
+<rect x="94" y="108" width="88" height="5" rx="2" fill="#e4e4df"/>
+<rect x="94" y="119" width="70" height="5" rx="2" fill="#e4e4df"/>
+<rect x="94" y="130" width="52" height="5" rx="2" fill="#C5DDB0"/>
+<g class="diy-pencil"><g transform="translate(150 140) rotate(-40)">
+<rect x="0" y="-6" width="52" height="12" rx="2" fill="#2F6B12"/>
+<rect x="46" y="-6" width="8" height="12" rx="2" fill="#C5DDB0"/>
+<path d="M0 -6L-12 0L0 6z" fill="#F3D9B1"/>
+<path d="M-8 -2L-12 0L-8 2z" fill="#1d1d1b"/>
+</g></g>
+<rect x="212" y="34" width="96" height="52" rx="16" fill="#2F6B12"/>
+<path d="M228 86l-4 14 16-14z" fill="#2F6B12"/>
+<circle cx="244" cy="60" r="4" fill="#fff"/><circle cx="260" cy="60" r="4" fill="#fff"/><circle cx="276" cy="60" r="4" fill="#fff"/>
+<rect x="222" y="108" width="82" height="42" rx="14" fill="#fff" stroke="#d6d6cf" stroke-width="1.5"/>
+<path d="M290 150l6 12-16-12z" fill="#fff"/>
+<rect x="236" y="122" width="52" height="5" rx="2" fill="#8a8a84"/>
+<rect x="236" y="133" width="34" height="5" rx="2" fill="#8a8a84"/>
+</svg>
+</div>
+
+<div class="grid">
+<a href="#" class="card" aria-label="Create and view your resumes">
+<div class="card-text">
+<h2>Create and view your resumes</h2>
+<span>Start a new resume, or open one you’ve already made.</span>
+</div>
+<span class="btn">Go to resumes<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+<span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+</a>
+<a href="#" class="card" aria-label="Take an AI interview">
+<div class="card-text">
+<h2>Take an AI interview</h2>
+<span>Practise interviews based on a job description or a resume to hone your communication and presentation skills.</span>
+</div>
+<span class="btn">Go to interviews<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+<span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+</a>
+</div>
+</div>
+</main>
+</div>
+
+<script>
+document.querySelectorAll('.proto-bar button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.body.dataset.btn = b.dataset.set;
+    document.querySelectorAll('.proto-bar button').forEach(function (x) {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+  });
+});
+document.querySelectorAll('a[href="#"]').forEach(function (a) {
+  a.addEventListener('click', function (e) { e.preventDefault(); });
+});
+</script>
+</body>
+</html>
