@@ -6,13 +6,13 @@ The files in this repo are the code. To see the page itself, use the link above.
 
 ## The problem we're solving
 
-Students couldn't tell where their saved resumes live. The resume card was titled "Create a Resume", so students took it to be for starting a new resume only. The line saying saved resumes were also there sat in the description, and most students read only the heading. So a returning student looking for an existing resume had no clear reason to click the card.
+Students couldn't tell where their saved resumes and past interviews live. The cards were titled "Create a Resume" and "Take an AI Interview", so students took them to be for starting something new only. The line saying past work was also there sat in the description, and most students read only the heading. So a returning student looking for something they'd already done had no clear reason to click either card.
 
 ## What changed
 
 | Area | Before | After | Why |
 |---|---|---|---|
-| Resume card heading | Create a Resume | Create and view your resumes | The heading alone now says both things the next page does, so students don't depend on the description |
+| Card headings | Create a Resume / Take an AI Interview | Create and view your resumes / Take and review your AI interviews | Each heading now says both things the next page does, so students don't depend on the description |
 | Page header | Breadcrumb, page title and a second "DO IT YOURSELF" block | Breadcrumb plus one hero with a short description and an illustration | Removes the repeated title and gives the page a clear starting point |
 | Hero text | "Practice by doing. Take tests to find out where you stand" | "Work on your resume and interview skills, your way. Each step shows you what employers look for." | Written in the GLR voice: a professional career guide that treats students as capable and gives direction |
 | Capitalisation | Title Case ("Take an AI Interview") | Sentence case ("Take an AI interview") | Easier to read at a glance, and consistent across the app |
